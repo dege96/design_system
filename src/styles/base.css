@@ -1,0 +1,121 @@
+/* Grundläggande stilar som typsnitt, färger och globala inställningar */ 
+
+/* base.css */
+
+@import url('https://fonts.cdnfonts.com/css/metropolis-2');
+
+/* Define CSS Variables for easy customization */
+:root {
+  /* Font Families */
+  --font-family-primary: "Metropolis", Arial, Helvetica, sans-serif;
+  --font-family-secondary: Arial, Helvetica, sans-serif;
+  
+  /* Colors */
+  --color-background: rgb(253, 253, 240);      /* #FDFDF0 */
+  --color-background--dark: rgb(57, 57, 57);      /* #393939 */
+  --color-secondary: rgb(98, 100, 57);      /* #626439 */
+  --color-highlight: rgb(163, 159, 81);     /* #A39F51 */
+  --color-primary: rgb(57, 57, 31);           /* #39391F */
+  --color-light-gray: rgb(218, 219, 183);   /* #DADBB7 */
+  
+  /* Colors */
+  --color-gray: rgb(57, 57, 57);      /* #393939 */
+  --color-red: rgb(220, 12, 13);    /* #DC0C0D */
+  --color-blue: rgb(14, 114, 145);   /* #0E7291 */
+  --color-white: rgb(255, 255, 255);      /* #FFFFFF */
+  /* Spacing Scale */
+  --space-0: 0;
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem;  /* 8px */
+  --space-3: 1rem;    /* 16px */
+  --space-4: 1.5rem;  /* 24px */
+  --space-5: 2rem;    /* 32px */
+  --space-6: 3rem;    /* 48px */
+
+  /* Breakpoints */
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px; 
+  
+  /* Font Weights */
+  --font-weight-normal: 500;
+  --font-weight-medium: 600;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 800;
+  --font-weight-heavy: 900;
+  
+  /* Font Sizes - Desktop first */
+  --font-size-h2-large: 35px;
+  --font-size-h2: 24px;
+  --font-size-h3: 16px;
+  --font-size-p: 20px;
+  --font-size-p-small: 12px;
+  --font-size-span-large: 70px;
+  --font-size-span: 14px;
+  --font-size-a: 16px;
+  
+  /* Touch targets - minst 44x44px för mobil */
+  --touch-target-min: 44px;
+}
+
+/* Mobiloptimeringar */
+@media (max-width: 768px) {
+  :root {
+    /* Mindre font sizes för mobil */
+    --font-size-h2-large: 28px;
+    --font-size-h2: 20px;
+    --font-size-h3: 16px;
+    --font-size-p: 18px;
+    --font-size-p-small: 12px;
+    --font-size-span-large: 48px;
+    --font-size-span: 14px;
+    --font-size-a: 16px;
+    
+    /* Mindre spacing för mobil */
+    --space-1: 0.25rem; /* 4px */
+    --space-2: 0.5rem;  /* 8px */
+    --space-3: 0.75rem;  /* 12px */
+    --space-4: 1rem;     /* 16px */
+    --space-5: 1.5rem;   /* 24px */
+    --space-6: 2rem;     /* 32px */
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    /* Ännu mindre för små skärmar */
+    --font-size-h2-large: 24px;
+    --font-size-h2: 18px;
+    --font-size-p: 16px;
+    --font-size-span-large: 40px;
+  }
+}
+
+body {
+  font-family: var(--font-family-primary);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* Förbättrad läsbarhet på mobil */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Responsiva bilder */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Förhindra text-zoom på iOS när användare dubbel-trycker */
+@media (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px; /* Förhindrar iOS zoom */
+  }
+}
+  

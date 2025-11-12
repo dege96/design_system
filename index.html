@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Designsystem Förhandsvisning</title>
+    <style>
+        /* Stilar för demo-sidan själv (utan designsystem) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f0f0f0;
+        }
+
+        .demo-header {
+            position: sticky;
+            top: 0;
+            background: white;
+            border-bottom: 2px solid #e0e0e0;
+            padding: 1rem 2rem;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .demo-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        /* Mobiloptimering för header */
+        @media (max-width: 768px) {
+            .demo-header {
+                padding: 0.75rem 1rem;
+            }
+            
+            .demo-header h1 {
+                font-size: 1.25rem;
+                margin-bottom: 0.75rem;
+            }
+        }
+
+        .design-system-selector {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .design-system-selector label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .design-system-selector select {
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-width: 250px;
+            /* Touch-friendly */
+            min-height: 44px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Mobiloptimering för selector */
+        @media (max-width: 768px) {
+            .design-system-selector {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.75rem;
+            }
+            
+            .design-system-selector label {
+                font-size: 0.9rem;
+            }
+            
+            .design-system-selector select {
+                width: 100%;
+                min-width: auto;
+                padding: 0.875rem 1rem;
+                font-size: 16px; /* Förhindrar iOS zoom */
+            }
+            
+            #currentSystem {
+                margin-left: 0 !important;
+                margin-top: 0.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .loading-indicator {
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+        }
+
+        .design-system-selector select:hover {
+            border-color: #007bff;
+            transform: translateY(-1px);
+        }
+
+        .design-system-selector select:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+        }
+
+        .loading-indicator {
+            display: inline-block;
+            margin-left: 1rem;
+            color: #007bff;
+            font-size: 0.9rem;
+        }
+
+        .loading-indicator.hidden {
+            display: none;
+        }
+
+        .demo-content {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .preview-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .preview-section h2 {
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-size: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        /* Mobiloptimering för content */
+        @media (max-width: 768px) {
+            .demo-content {
+                padding: 1rem;
+            }
+            
+            .preview-section {
+                padding: 1rem;
+                margin-bottom: 1.5rem;
+                border-radius: 4px;
+            }
+            
+            .preview-section h2 {
+                font-size: 1.25rem;
+                margin-bottom: 1rem;
+                padding-bottom: 0.5rem;
+            }
+        }
+
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .component-demo {
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+        }
+
+        .component-demo h3 {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Mobiloptimering för komponenter */
+        @media (max-width: 768px) {
+            .component-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .component-demo {
+                padding: 0.75rem;
+            }
+            
+            .component-demo h3 {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-header">
+        <h1>🎨 Designsystem Förhandsvisning</h1>
+        <div class="design-system-selector">
+            <label for="designSystemSelect">Välj designsystem:</label>
+            <select id="designSystemSelect">
+                <option value="styles">Styles (Designsystem 1)</option>
+                <option value="styles2">Styles2 (Designsystem 2)</option>
+            </select>
+            <span id="currentSystem" style="margin-left: auto; font-weight: 600; color: #007bff;"></span>
+            <span id="loadingIndicator" class="loading-indicator hidden">Laddar...</span>
+        </div>
+    </div>
+
+    <div class="demo-content">
+        <!-- Typografi Förhandsvisning -->
+        <div class="preview-section">
+            <h2>Typografi</h2>
+            <div class="component-demo">
+                <h3>Rubriker</h3>
+                <h1>Rubrik 1 - Huvudrubrik</h1>
+                <h2>Rubrik 2 - Underrubrik</h2>
+                <h2 class="red">Rubrik 2 - Röd variant</h2>
+                <h2 class="blue">Rubrik 2 - Blå variant</h2>
+                <h3>Rubrik 3 - Mindre rubrik</h3>
+                <h3 class="light">Rubrik 3 - Ljus variant</h3>
+                <h3 class="dark">Rubrik 3 - Mörk variant</h3>
+            </div>
+            <div class="component-demo">
+                <h3>Text</h3>
+                <p>Detta är en paragraf med normal textstorlek. Här kan man läsa längre textpassager som beskriver olika saker och ting.</p>
+                <p class="small">Detta är en liten paragraf med mindre textstorlek. Används ofta för sekundär information.</p>
+                <span class="large">Stor spann</span>
+                <br><br>
+                <span class="small">Liten spann</span>
+            </div>
+        </div>
+
+        <!-- Knappar Förhandsvisning -->
+        <div class="preview-section">
+            <h2>Knappar</h2>
+            <div class="component-demo">
+                <h3>Knappvarianter</h3>
+                <a href="#" class="btn btn-primary">Primär knapp</a>
+                <br><br>
+                <a href="#" class="btn btn-outline">Outline knapp</a>
+                <br><br>
+                <a href="#" class="button">Button (styles2)</a>
+            </div>
+        </div>
+
+        <!-- Kort Förhandsvisning -->
+        <div class="preview-section">
+            <h2>Kort</h2>
+            <div class="component-grid">
+                <div class="card">
+                    <h3>Kort Titel</h3>
+                    <p>Detta är innehållet i ett kort. Här kan man visa information på ett strukturerat sätt.</p>
+                </div>
+                <div class="card">
+                    <h3>Ett annat kort</h3>
+                    <p>Flera kort kan visas bredvid varandra för att skapa en visuell grid-layout.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Förhandsvisning -->
+        <div class="preview-section">
+            <h2>Navigation</h2>
+            <div class="component-demo">
+                <nav class="navbar">
+                    <div class="logo">Logo</div>
+                    <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+                    <ul class="nav-links">
+                        <li><a href="#">Hem</a></li>
+                        <li><a href="#">Om oss</a></li>
+                        <li><a href="#">Tjänster</a></li>
+                        <li><a href="#">Kontakt</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Layout Förhandsvisning (styles2) -->
+        <div class="preview-section">
+            <h2>Layout & Grid (styles2)</h2>
+            <div class="component-demo">
+                <div class="container">
+                    <h3>Container</h3>
+                    <p>Detta är en container med maxbredd och centrerad layout.</p>
+                </div>
+                <br>
+                <div class="flex-container">
+                    <div class="flex-item">
+                        <h3>Flex Item 1</h3>
+                        <p>Flexbox-layout med automatisk wrapping.</p>
+                    </div>
+                    <div class="flex-item">
+                        <h3>Flex Item 2</h3>
+                        <p>Flera items kan visas bredvid varandra.</p>
+                    </div>
+                    <div class="flex-item">
+                        <h3>Flex Item 3</h3>
+                        <p>Responsiv layout som anpassar sig.</p>
+                    </div>
+                </div>
+                <br>
+                <div class="grid-container">
+                    <div class="flex-item">
+                        <h3>Grid Item 1</h3>
+                        <p>CSS Grid-layout.</p>
+                    </div>
+                    <div class="flex-item">
+                        <h3>Grid Item 2</h3>
+                        <p>Automatisk kolumnlayout.</p>
+                    </div>
+                    <div class="flex-item">
+                        <h3>Grid Item 3</h3>
+                        <p>Anpassar sig till skärmstorlek.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Färger Förhandsvisning -->
+        <div class="preview-section">
+            <h2>Färgpalett</h2>
+            <div class="component-grid">
+                <div class="component-demo">
+                    <h3>Primära färger</h3>
+                    <div id="colorPalette"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dynamiskt ladda designsystem
+        const designSystemSelect = document.getElementById('designSystemSelect');
+        const currentSystemSpan = document.getElementById('currentSystem');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        let currentStylesheet = null;
+
+        function loadDesignSystem(systemName) {
+            // Visa laddningsindikator
+            loadingIndicator.classList.remove('hidden');
+            
+            // Ta bort tidigare stylesheet om den finns
+            if (currentStylesheet) {
+                currentStylesheet.remove();
+            }
+
+            // Skapa ny stylesheet
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = `src/${systemName}/${systemName}.css`;
+            link.id = 'designSystemStylesheet';
+            
+            // Hantera när stylesheet är laddad
+            link.onload = () => {
+                loadingIndicator.classList.add('hidden');
+                currentSystemSpan.textContent = `✓ Aktivt: ${systemName}`;
+                updateColorPalette(systemName);
+            };
+            
+            link.onerror = () => {
+                loadingIndicator.classList.add('hidden');
+                currentSystemSpan.textContent = `✗ Fel vid laddning av ${systemName}`;
+                currentSystemSpan.style.color = '#dc3545';
+                setTimeout(() => {
+                    currentSystemSpan.style.color = '#007bff';
+                }, 3000);
+            };
+
+            document.head.appendChild(link);
+            currentStylesheet = link;
+        }
+
+        function updateColorPalette(systemName) {
+            const paletteContainer = document.getElementById('colorPalette');
+            paletteContainer.innerHTML = '';
+
+            const computedStyle = getComputedStyle(document.documentElement);
+
+            if (systemName === 'styles') {
+                const colors = [
+                    { name: 'Bakgrund', var: '--color-background' },
+                    { name: 'Bakgrund (mörk)', var: '--color-background--dark' },
+                    { name: 'Sekundär', var: '--color-secondary' },
+                    { name: 'Höjdare', var: '--color-highlight' },
+                    { name: 'Primär', var: '--color-primary' },
+                    { name: 'Ljusgrå', var: '--color-light-gray' },
+                    { name: 'Grå', var: '--color-gray' },
+                    { name: 'Röd', var: '--color-red' },
+                    { name: 'Blå', var: '--color-blue' },
+                    { name: 'Vit', var: '--color-white' }
+                ];
+
+                colors.forEach(color => {
+                    const colorValue = computedStyle.getPropertyValue(color.var).trim();
+                    if (colorValue) {
+                        const div = document.createElement('div');
+                        div.style.cssText = `
+                            display: flex;
+                            align-items: center;
+                            gap: 1rem;
+                            padding: 0.5rem;
+                            margin-bottom: 0.5rem;
+                            border-radius: 4px;
+                            background: #f5f5f5;
+                        `;
+                        div.innerHTML = `
+                            <div style="width: 50px; height: 50px; background: ${colorValue}; border: 1px solid #ccc; border-radius: 4px;"></div>
+                            <div>
+                                <strong>${color.name}</strong><br>
+                                <small style="color: #666;">${color.var}: ${colorValue}</small>
+                            </div>
+                        `;
+                        paletteContainer.appendChild(div);
+                    }
+                });
+            } else if (systemName === 'styles2') {
+                const colors = [
+                    { name: 'Primär', var: '--primary-color' },
+                    { name: 'Sekundär', var: '--secondary-color' },
+                    { name: 'Bakgrund', var: '--background-color' },
+                    { name: 'Text', var: '--text-color' },
+                    { name: 'Vit', var: '--white' },
+                    { name: 'Framgång', var: '--success-color' },
+                    { name: 'Varning', var: '--warning-color' },
+                    { name: 'Fel', var: '--error-color' }
+                ];
+
+                colors.forEach(color => {
+                    const colorValue = computedStyle.getPropertyValue(color.var).trim();
+                    if (colorValue) {
+                        const div = document.createElement('div');
+                        div.style.cssText = `
+                            display: flex;
+                            align-items: center;
+                            gap: 1rem;
+                            padding: 0.5rem;
+                            margin-bottom: 0.5rem;
+                            border-radius: 4px;
+                            background: #f5f5f5;
+                        `;
+                        div.innerHTML = `
+                            <div style="width: 50px; height: 50px; background: ${colorValue}; border: 1px solid #ccc; border-radius: 4px;"></div>
+                            <div>
+                                <strong>${color.name}</strong><br>
+                                <small style="color: #666;">${color.var}: ${colorValue}</small>
+                            </div>
+                        `;
+                        paletteContainer.appendChild(div);
+                    }
+                });
+            }
+        }
+
+        // Event listener för att växla designsystem
+        designSystemSelect.addEventListener('change', (e) => {
+            loadDesignSystem(e.target.value);
+        });
+
+        // Ladda standard designsystem vid start
+        loadDesignSystem('styles');
+    </script>
+</body>
+</html>
+

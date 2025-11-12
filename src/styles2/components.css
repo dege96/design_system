@@ -1,0 +1,223 @@
+/* components.css - Återanvändbara UI-komponenter */
+
+/* ==============================
+   🏗️ Layout och grid
+   ============================== */
+.container {
+  width: 90%;
+  max-width: 75rem; /* 1200px */
+  margin: 0 auto;
+  padding: 0 var(--padding);
+}
+
+.flex-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+
+.flex-item {
+  flex: 1 1 18.75rem; /* 300px */
+  background: var(--white);
+  padding: var(--padding);
+  border-radius: 0.5rem;
+  box-shadow: var(--box-shadow);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr));
+  gap: var(--gap);
+}
+
+/* ==============================
+   📱 Responsiv navigation
+   ============================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--padding);
+  background: var(--primary-color);
+  color: var(--white);
+}
+
+.navbar .logo {
+  font-size: var(--font-size-h4);
+  font-weight: bold;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+}
+
+.navbar ul li {
+  margin-left: var(--gap);
+}
+
+.navbar ul li a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+/* 🍔 Hamburger-meny */
+.menu-toggle {
+  display: none;
+  font-size: var(--font-size-h5);
+  cursor: pointer;
+  /* Touch-friendly */
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: rgba(255, 255, 255, 0.1);
+  padding: var(--padding);
+  background: transparent;
+  border: none;
+  color: var(--white);
+}
+
+/* ==============================
+   🎨 Knappar och interaktion
+   ============================== */
+.button {
+  display: inline-block;
+  padding: 0.625rem 1.25rem;
+  background: var(--primary-color);
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 0.3125rem;
+  transition: all 0.3s ease;
+  /* Touch-friendly på mobil */
+  min-height: var(--touch-target-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:hover, .button:focus {
+  background: var(--secondary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.2);
+}
+
+.button:focus {
+  outline: 0.1875rem solid var(--secondary-color);
+  outline-offset: 0.1875rem;
+}
+
+/* Mobiloptimering för knappar */
+@media (max-width: 48em) {
+  .button {
+    padding: 0.875rem 1.5rem;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  /* Stack knappar vertikalt på mobil */
+  .button + .button {
+    margin-top: var(--gap);
+  }
+  
+  /* Inaktivera hover-effekter på touch-enheter */
+  .button:hover {
+    transform: none;
+  }
+}
+
+@media (min-width: 48.0625em) {
+  .button {
+    width: auto;
+  }
+  
+  .button + .button {
+    margin-top: 0;
+    margin-left: var(--gap);
+  }
+}
+
+/* ==============================
+   🎯 Media Queries
+   ============================== */
+
+/* 🌍 Stora skärmar (Laptop & Desktop) */
+@media (min-width: 64em) {
+  .container {
+    width: 80%;
+  }
+}
+
+/* 📱 Mellanstora skärmar (Tablets) */
+@media (max-width: 64em) {
+  .flex-container {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* 📲 Små skärmar (Mobil) */
+@media (max-width: 48em) {
+  .navbar {
+    position: relative;
+    flex-wrap: wrap;
+  }
+  
+  .navbar ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    background: var(--primary-color);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding: var(--padding) 0;
+    margin: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .navbar ul li {
+    margin: 0;
+    width: 100%;
+  }
+  
+  .navbar ul li a {
+    display: block;
+    padding: var(--padding);
+    min-height: var(--touch-target-min);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+  
+  .container {
+    padding: 0 var(--padding);
+  }
+  
+  .flex-item {
+    padding: var(--padding);
+  }
+
+  .navbar ul.show {
+    display: flex;
+  }
+  
+  .container {
+    padding: 0 var(--padding);
+  }
+  
+  .flex-item {
+    padding: var(--padding);
+  }
+}
+

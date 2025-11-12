@@ -1,0 +1,12 @@
+/* Temarelaterade stilar och färgscheman */ /* themes.css */
+
+/* Light Theme (Default) */
+body {
+  background-color: var(--color-background);
+}
+
+/* Dark Theme */
+body.dark-theme {
+  background-color: var(--color-background--dark);
+  filter: invert(1);
+}
